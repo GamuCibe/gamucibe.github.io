@@ -1,0 +1,12 @@
+@font-face {
+  font-family: 'SGI Bold Italic';
+  src: url('SGI-BoldItalic.otf') format('opentype');
+  font-weight: bold;
+  font-style: italic;
+}
+
+body {
+  font-family: 'SGI Bold Italic', sans-serif;
+  font-weight: bold;
+  font-style: italic;
+}
