@@ -26,6 +26,7 @@
     }
     
     html {
+      border-style: solid;
       border: 2px #4ade80;
       border-radius: 5px;
     }
