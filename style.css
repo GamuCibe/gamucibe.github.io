@@ -24,6 +24,11 @@
       letter-spacing: 0.02em;
       color: #ffffff;
     }
+    
+    html {
+      border: 2px #4ade80;
+      border-radius: 5px;
+    }
 
     a {
       color: #4ade80;
