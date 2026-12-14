@@ -1,0 +1,60 @@
+<TITLE>VPLA FAQ</TITLE>
+<h2>VPLA FAQ (Frequently Asked Questions)</h2>
+<link rev="made" href="mailto:vpla@tc.cornell.edu (VPLA)">
+
+<HR>
+<i> Q: When will it be available? </i>
+<p> A: September 1, 1995.
+
+<HR>
+<i> Q: Where is the ftp site? </i>
+<p> A: <a href="ftp://ftp.tc.cornell.edu/pub/VPLA/">
+ftp://ftp.tc.cornell.edu/pub/VPLA/</a>
+
+<HR>
+<i> Q: What platforms does it run on?</i>
+<p> A: SGI only.  Also, 24-bit color and hardware 3D graphics acceleration is highly
+recommended.  It's not much fun to use VPLA without it.
+
+<HR>
+<i> Q: Any plans to port to { PC, Mac, platform of choice }?</i>
+<p> A: No, not right now.
+
+<HR>
+<i> Q: Where is the documentation? </i>
+<p> A: All online from within VPLA.  Push the Question Mark buttons. </a>
+
+<HR>
+<i> Q: Are there example VPLA visual programs? </i>
+<p> A: Yes, various example .vp files can be found in <a href=
+"ftp://ftp.tc.cornell.edu/pub/VPLA/examples">
+ftp://ftp.tc.cornell.edu/pub/VPLA/examples</a>.
+
+<HR>
+<i> Q: What if I don't have RenderMan? Can I still use VPLA?</i>
+<p> A: Although you can still use VPLA, you'll need some RIB-compliant renderer
+if you want to do any rendering.  
+You could try <a href="http://www.seas.gwu.edu/student/gritz/bmrt.html">
+BMRT</a>, which is nice, but VPLA's shader block uses sloarg calls to query RenderMan
+shaders in .slo format.  If they aren't in that format, you won't be able to change
+shader parameters from within VPLA.  Also, VPLA will whine about not begin able
+to find the defaultshader, etc.
+
+<HR>
+<i> Q: How often will new versions of VPLA be available? </i>
+<p> A: There will be frequent updates initially, primarily with bug-fixes.
+
+<HR>
+<i> Q: How long have you been developing VPLA? </i>
+<p> A: Since January 1992.  I've had the help of several talented student
+programmers along the way (see <a href="dev.html">VPLA Developers</a>).
+
+<HR>
+<i> Q: Is the source code available?</i>
+<p> A: Not at this point.  There are no plans to make it available.  One reason for
+this is that the underlying architecture continues to go through revisions.  
+However, in a subsequent release users will be able to link in their own functions,
+to be called within VPLA's expression language. Also, user-developed modules may be 
+supported at some point in the future.
+
+<HR>

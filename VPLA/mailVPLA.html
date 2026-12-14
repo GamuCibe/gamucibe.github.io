@@ -1,0 +1,39 @@
+<HTML>
+
+<BODY>
+<H2>VPLA Email Form</H2>
+
+<FORM METHOD=POST ACTION="http://www.tc.cornell.edu/cgi-bin/form-email.pl">
+
+To: <INPUT TYPE=TEXT NAME=Recipient VALUE="vpla@tc.cornell.edu" SIZE=20><BR>
+<HR>
+
+Name:  <INPUT TYPE=TEXT NAME=Name SIZE=40><BR>
+Email: <INPUT TYPE=TEXT NAME=Email SIZE=40><BR>
+
+<BR>
+Add me to the VPLA email list:
+<INPUT TYPE=CHECKBOX NAME=AddToList VALUE="ADD"></BR>
+
+<BR>
+I'm reporting a bug:
+<INPUT TYPE=CHECKBOX NAME=BugReport VALUE="BUG"></BR>
+
+<BR>
+If you currently use VPLA, please use the textbox below for any of the following:
+<li> what you especially like or dislike about VPLA
+<li> things for which you've used VPLA
+<li> features you'd like to see added
+<li> things you find confusing about the interface
+<li> modeler formats you'd like VPLA to read
+<li> renderer formats you'd like VPLA to write
+<li> bugs you've found (specify version, describe exact context, and send VPLA file if
+possible)
+</P>
+<TEXTAREA NAME=Body ROWS=12 COLS=70></TEXTAREA><BR>
+
+<INPUT TYPE=SUBMIT VALUE="Send Mail">
+</FORM>
+
+</BODY>
+</HTML>

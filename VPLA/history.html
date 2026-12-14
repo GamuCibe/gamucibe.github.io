@@ -1,0 +1,180 @@
+<TITLE>History, Status, Future Directions</TITLE>
+<h1>History, Status, Future Directions</h1>
+<link rev="made" href="mailto:wayne@tc.cornell.edu (Wayne Lytle)">
+
+<HR>
+<h3>Developer's Version 1.0</h3>
+<P>
+Originally named Animation Development Environment (ADE), this application
+was initially designed in early 1992 (see 
+<a href="dev.html">
+VPLA Developers
+</a>).  
+This primary stage has been retroactively named VPLA 1.0.  
+At the time of its design, the goal was to
+replace Wavefront's Preview program (their choreographer), with something
+particularly suited to the way production was done at the Cornell Theory
+Center.  We were then using Wavefront for all high-end animations, and 
+Preview lacked certain features we wanted.  These included:
+
+<UL>
+	<LI> the ability to simply instance objects (where instances would 
+	reflect updates in transformations without each having their own 
+	transformation sub-trees),
+
+	<LI> the capability to describe channel data (applied to transformation 
+	factors colors, and other attributes) with general expressions 
+	(ex: "sin($frame/2.0)"),
+
+	<LI> the strategy of moving beyond a 2D "spreadsheet of constants"
+	(channels along the horizontal axis and frames along the vertical) 
+	to an efficient structure where the numbers of frames and channels
+	would be completely dynamic, 
+
+	<LI> the transformation hierarchy with its channels would be  dynamically 
+	created at run-time allowing the environment structure and number of 
+	channels to change from frame to frame, 
+
+	<LI> a graphically editable visual representation of the hierarchy 
+	(which would grow to sizes of 200 to 500 nodes in a complex production) 
+	with completely automates scene hierarchy bookkeeping, implemented
+	with X on a 2D network, and
+
+	<LI> a graphically editable keyframe interpolation engine that would 
+	dynamically evaluate the channel data during interactive playback
+	instead of requiring the user to re-generate data into the
+	"spreadsheet of constants".  (Wavefront has since added this feature
+	as an option in their Preview application.)
+
+</UL>
+
+<P>
+At this point, the model/choreograph/render pipeline was trasformed from...
+
+<UL>
+	<LI> <i>modeling</i>:      <b>Wavefront</b> Model + custom data-driven object generators
+	<LI> <i>choreography</i>:  <b>Wavefront</b> Preview
+	<LI> <i>rendering</i>:     <b>Wavefront</b> Image
+</UL>
+
+to...
+
+<UL>
+	<LI> <i>modeling</i>:      <b>Wavefront</b> Model + custom data-driven object generators
+	<LI> <i>choreography</i>:  <b>VPLA</b>
+	<LI> <i>rendering</i>:     <b>Wavefront</b> Image
+</UL>
+
+
+<HR>
+<h3>Developer's Version 2.0</h3>
+<P>
+By late 1993, VPLA was becoming more powerful, with a broader scope of
+application.  This phase is now refered to as VPLA 2.0.  While the
+evolution of features is somewhat complex and overlapping, it ultimately
+included the following:
+
+<UL>
+	<LI> modeling primitives, allowing the user to bypass using an
+	external modeler for simple shapes,
+
+	<LI> modeling operations, such as linear and spline joining of
+	several elements, faceting, etc.,
+
+	<LI> nonlinear transformations, which allowed arbitrary user/
+	developer-written transformations to be applied to objects,
+
+	<LI> the ability to read in object descriptions from DX,
+	allowing the user to generate data-driven geometry within DX, 
+	and then
+	import that description into VPLA for further manipulation and
+	complex choreography that is difficult or impossible to do within
+	DX,
+
+	<LI> a full pallete of program-flow constructs such as IF, FOR,
+	WHILE, and BREAK, as well as recursive PROCEDUREs and CALLs,
+
+	<LI> the discontinuing of any Wavefront support, either importing
+	models, or exporting for rendering,
+
+	<LI> the support of PIXAR's RenderMan format (.rib files) for all rendering,
+
+	<LI> the temporary support of 
+	<a href="http://www-graphics.stanford.edu:80/~cek/rayshade/">Rayshade</a>, 
+	a public domain ray tracer
+
+	<LI> a Prototype of a full 3D network representation of the 
+	heirarchy with far more graphical feedback than the 2D X version.
+	This was a non-editable "read-only" experimental interface, so
+	the X version was still needed.
+</UL>
+
+<P>
+At this point, the model/choreograph/render pipeline had become...
+
+<UL>
+	<LI> <i>modeling</i>:      <b>VPLA</b> or <b>DX</b>
+	<LI> <i>choreography</i>:  <b>VPLA</b>
+	<LI> <i>rendering</i>:     <b>RenderMan</b> (or <b>Rayshade</b>)
+</UL>
+
+<HR>
+<h3>Developer's Version 3.0</h3>
+
+<P>
+The current version of VPLA was re-ported from IBM platforms to SGI
+platforms in September 1994.  At this point SGI is the only
+supported platform.  VPLA 3.0 is similar to 2.0 with the following additions:
+
+<UL>
+
+	<LI>the network interface is now fully 3D and editable, 
+	(obsoleting the 2D X/Motif interface), 
+	allowing very large networks to be constructed an navigated easily, 
+	and
+
+	<LI>.rib files may now be imported and the entire world (excluding
+	cameras, lights, and rendering information like resolution)
+	encapsulated as a VPLA object (block).
+
+	<LI>other external object description formats may be supported
+	in order to interface with various external modelers...
+
+	<LI>Rayshade is no longer supported, but other renderers besides
+	RenderMan may be in the future...
+</UL>
+
+<P>
+As of September 1994, VPLA 3.0 was in "pre-alpha" stage.  It was used
+for an occational in-house production primarily as proof-of-concept.
+Then, from early summer 1995 up until August 1995, 
+VPLA 3.0 was in "alpha-test" stage, being used by 
+several Theory Center visualization staff for production.
+
+<HR>
+<h3>CURRENT VERSION: 1.0 Beta</h3>
+<P>
+Prior to releasing VPLA for public consumption, the version numbering was
+rewound to reflect the status of the software.  This really is "version 1.0"
+software.
+
+<P>
+On September 1, 1995, VPLA 1.0 Beta was made availabled for "beta-testing" 
+to sights outside the University.  Feedback on features and usability from 
+beta-test sights will influence the first real "release" version, 
+as well as subsequent updates.
+
+<HR>
+<h3>Future Versions</h3>
+<P>
+At some point in the future, user-written modules will be supported allowing
+the user to extend the functionalilty by writing not only their own
+procedural modeling primitive, modeling operations, and nonlinear 
+transformations, but also support for other modelers and renders.  This
+would allow an open-ended extensibility such as...
+
+<UL>
+	<LI> <I>modeling</i>:      <b>VPLA</b>, <b>DX</b>, other modelers...
+	<LI> <I>choreography</i>:  <b>VPLA</b>
+	<LI> <I>rendering</i>:     <b>RenderMan</b>, <b>Rayshade</b>?, other renderers...
+</UL>

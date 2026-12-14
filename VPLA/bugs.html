@@ -1,0 +1,160 @@
+<TITLE>Known VPLA Bugs and Limitations</TITLE>
+<h1>Known VPLA Bugs and Limitations</h1>
+<link rev="made" href="mailto:vpla@tc.cornell.edu (VPLA)">
+
+<i>(Last updated on 9-20-95)</i>
+
+
+<HR>
+<P>
+<h2>Outstanding bugs/limitations in 1.0 Beta</h2>
+
+<i>
+Feel free to report these anyway, so I get a feel for frequency and annoyance factors.
+</i>
+
+<p>
+<hr>
+<li> Not everything is fully documented.  Many blocks have Help plates that simply 
+default to their class name and field names/types.  Better Help is coming.
+
+<hr>
+<li> It's really slow on SGI's without hardware acceleration.
+
+<hr>
+<li> FATAL: In certain conditions on certain SGI platforms (for example, CTC's Onyx), 
+running VPLA in query mode causes a seg fault.
+
+<hr>
+<li> FATAL: Hitting the network undo right after creating a new block 
+causes a seg fault.
+
+<hr>
+<li> FATAL: Referencing a field within the same block using ".fld" or "this.fld" shorthand,
+instead of "block.fld", and then copying that block causes an ASSERTION error.  Workarround:
+use the full block name syntax.  Ex: "trans1.y" OK, but "this.y" and ".y" shorthands will
+cause the problem (if the block is ever copied).
+
+<hr>
+<li> Error message from X..."
+    Character '
+        ', not supported in font.  Discarded."  in cases where the string to be
+	displayed in the single-line text widget has newlines in it.
+<hr>
+<li> There is currently no Vector or Point field types, so Points in RenderMan
+shaders don't work.
+
+<hr>
+<li> Pushing the default value button on field editors that started with a variable or
+expression instead of a number (say 'x' or 'frame' instead of '0' or '1'), will reset
+to '0' or '1', not the original variable or expression.
+
+<hr>
+<li> There's no torus primitive (coming soon).
+
+<hr>
+<li> The Camera Editor is updated a little more than neccessary 
+     (like when the net is moved, but resulted in no change to the scene).
+
+<hr>
+<li> In keyframes using index expressions: parser doesn't handle errors well; resets editor, losing the expression you're trying to get right.
+
+<hr>
+<li> Imported RIB file objects are not deformable, but are passed
+through unmodified (current limitation).  Linear transformations work fine.
+
+<hr>
+<li> Some dynamically changing fields are graphed, but as constants which change,
+causing the graph values to move around during playback (you'll know it when you see it).
+For examples, particle systems bring about this affect.
+
+<hr>
+<li> If environment is very complex (seconds/frame to GL-render), 
+it takes a while for VPLA to respond to the user hitting the STOP button.  
+Just hold it down...it'll stop eventually.
+
+<hr>
+<li> Nonlinearly deformed periodic objects that should wrap smoothly (like a cylinder),
+instead shows a seam.
+
+<hr>
+<li> After loading a .vp file, some blocks that are appear "docked" (and should be),
+are actually not, although they are still parented.  This is mainly aesthetic,
+since the parenting works in either case.  But to re-establish the "dock", just
+move one or the other blocks so they overlap slightly, and they'll "re-dock".
+
+<hr>
+<li> Particle systems don't render in color under certain circumstances when WriteAs
+is set to Particles.
+
+<hr>
+<li> Texture coords may behave differently than expected.
+
+<hr>
+<li> The Graphical Editor jumps slightly right after switching between 
+Frame and Edit modes.
+
+<hr>
+<li> Hermite and Cubic keys are not happy together. So don't use them next to each other.
+
+<hr>
+<li> Sometimes a key with a huge time value appears at end of a keyframelist (rare).
+This happens occasionally after deleting keys.
+
+<hr>
+<li> The ^ operator does not always work correctly with ( )'s.  If this comes up, 
+use the "pow" function instead. Actually, ( )'s themselves are under suspision, too.
+
+<hr>
+<li> Scientific notation is not handled correctly.
+
+<hr>
+<li> In the For block, there's a safety feature that doesn't let the number of iterations
+go above 100.  This avoids various problems associated with huge numbers of iterations
+which can happen if the 'stride' field gets relatively small. But it's obviously limiting
+if you want to generate a star field or something (like I just tried).
+
+<hr>
+<li> If within a procedure, a block is connected to a subnet on a different plate, the
+procedure extent (dotted orange line) will be incorrect.  This is only an aesthetic
+concern with the network, and does not affect the scene.
+
+<hr>
+<li> If the user attempts to delete a block containing a field which is being referenced,
+this is disallowed.  Fine.  But unfortunately this includes referenced from other blocks 
+which are in the undo buffer.  Workaround: if it's not too late, undo the undo, and reset the
+offending expressions before redeleting.  Now you can delete the other block.
+
+<hr>
+<li> The Filter block looks enough like the Color block to sometimes be mistaken for one,
+even when instancing a block off the palette wheel.  This results in strangely transparent
+objects when you least expect it.
+
+<hr>
+<li> When there's a <b>huge</b> frame range and the Center On Values button is pressed
+for the Graph Editor, it takes forever to redraw.  
+Although the scrolling code is smart enough
+to only sample the function being graphed once per pixel 
+(if pixel size is greater than frame), this intelligence
+has not been built into the Center On Values function yet.
+
+<hr>
+<li> In certain situations, a badly formed user-written expression is mistaken for
+an attempt at a keyframe.  This is not a good state to be in, and usually means an 
+ASSERT progerr is just around the corner.
+
+<hr>
+<P>
+<h2>Other bugs</h2>
+
+Report bugs you find or desired features to 
+<a href="mailVPLA.html">
+<i>vpla@tc.cornell.edu</i></a>.
+
+<hr>
+<P>
+<h2>Fixed bugs</h2>
+
+List will be made available following subsequent updates.
+
+<HR>
