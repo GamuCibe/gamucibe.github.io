@@ -33,3 +33,8 @@ body {
   place-items: center;
 }
 
+body {
+  cursor: url('cursor.png'), auto;
+}
+
+
