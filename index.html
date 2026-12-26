@@ -3,11 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <title>gamucibe.github.io</title>
-    <!-- Always loads -->
-  <link rel="stylesheet" href="style.css">
   
+  <!-- Loads style.css by default, and JavaScript swaps this to verse.css when clicked -->
+  <link id="page-style" rel="stylesheet" href="style.css">
   
-  <link rel="stylesheet" href="mIIVERSE OFFDEVICE">
+  <script>
+    const savedStyle = localStorage.getItem('selectedStyle');
+    if (savedStyle) {
+      document.getElementById('page-style').setAttribute('href', savedStyle);
+    }
+  </script>
+
   <link rel="icon" type="image/x-icon" href="images/favicon.ico">
   <script src="music.js" defer></script>
 </head>
@@ -16,6 +22,11 @@
   <audio id="bg-music" loop preload="auto">
     <source src="assets/miiversesetting.mp3" type="audio/mpeg">
   </audio>
+
+  <nav class="style-links">
+    <a href="#" onclick="switchStyle(event, 'style.css')">Default</a> | 
+    <a href="#" onclick="switchStyle(event, 'verse.css')">Miiverse</a>
+  </nav>
 
   <h1>Welcome to gamucibe.github.io!</h1>
   <p>I'm currently redoing this site, check back later</p>
@@ -33,8 +44,17 @@
          title="※ helloT's website ※">
   </a>
 
+  <script>
+    function switchStyle(event, sheetName) {
+      event.preventDefault();
+      document.getElementById('page-style').setAttribute('href', sheetName);
+      localStorage.setItem('selectedStyle', sheetName);
+    }
+  </script>
+
 </body>
 </html>
+
 
 
 
