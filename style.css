@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'SGI Bold Italic';
-  src: url('SGI-BoldItalic.otf') format('opentype');
+  src: url('fonts/SGI-BoldItalic.otf') format('opentype');
   font-weight: bold;
   font-style: italic;
   font-display: swap;
