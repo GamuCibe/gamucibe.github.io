@@ -1,81 +1,85 @@
-/* VGUI Entry Modal Overlay */
-#entry-overlay {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(44, 51, 39, 0.92);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  cursor: pointer;
-  transition: opacity 0.25s ease, visibility 0.25s ease;
+@font-face {
+  font-family: 'SGI Bold Italic';
+  src: url('SGI-BoldItalic.otf') format('opentype');
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
 }
 
-#entry-overlay.hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+:root {
+  --vgui-bg: #4c5844;
+  --vgui-inset: #3e4637;
+  --vgui-border-light: #889180;
+  --vgui-border-dark: #282e22;
+  --vgui-text: #d8ded3;
+  --vgui-accent: #c4b550;
 }
 
-/* Raised VGUI dialog window */
-.entry-box {
+html {
+  background-color: #2c3327;
+}
+
+body {
+  font-family: Tahoma, Verdana, Arial, sans-serif;
+  font-size: 13px;
   background-color: var(--vgui-bg);
   color: var(--vgui-text);
-  width: 90%;
-  max-width: 380px;
-  padding: 16px 20px;
+  max-width: 760px;
+  margin: 48px auto;
+  padding: 20px;
+  line-height: 1.5;
+  /* Classic VGUI raised outer window bevel */
   border-top: 1px solid var(--vgui-border-light);
   border-left: 1px solid var(--vgui-border-light);
   border-right: 1px solid var(--vgui-border-dark);
   border-bottom: 1px solid var(--vgui-border-dark);
+  border-radius: 0;
 }
 
-.entry-box h2 {
+h1 {
   font-family: 'SGI Bold Italic', Tahoma, sans-serif;
   font-weight: bold;
   font-style: italic;
-  font-size: 1.35rem;
+  font-size: 2rem;
+  letter-spacing: 0.02em;
   color: #ffffff;
-  margin: 0 0 12px 0;
-  padding-bottom: 6px;
+  margin-top: 0;
+  padding-bottom: 8px;
   border-bottom: 1px solid var(--vgui-border-dark);
   box-shadow: 0 1px 0 var(--vgui-border-light);
 }
 
-/* Sunken VGUI inner panel */
-.entry-inner {
+a {
+  color: var(--vgui-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 24px 0;
   background-color: var(--vgui-inset);
-  padding: 10px 12px;
-  margin-bottom: 14px;
+  padding: 2px;
+  /* Sunken inset bevel for media/containers */
   border-top: 1px solid var(--vgui-border-dark);
   border-left: 1px solid var(--vgui-border-dark);
   border-right: 1px solid var(--vgui-border-light);
   border-bottom: 1px solid var(--vgui-border-light);
 }
 
-.entry-inner p {
-  margin: 0;
-}
-
-/* Classic VGUI action button */
-.vgui-btn {
-  display: inline-block;
-  padding: 4px 18px;
-  background-color: var(--vgui-bg);
-  color: var(--vgui-text);
-  font-family: Tahoma, Verdana, Arial, sans-serif;
-  font-size: 13px;
-  border-top: 1px solid var(--vgui-border-light);
-  border-left: 1px solid var(--vgui-border-light);
-  border-right: 1px solid var(--vgui-border-dark);
-  border-bottom: 1px solid var(--vgui-border-dark);
-}
-
-#entry-overlay:hover .vgui-btn {
-  color: var(--vgui-accent);
-}
-
-#entry-overlay:active .vgui-btn {
+footer {
+  margin-top: 48px;
+  padding: 10px 12px;
+  background-color: var(--vgui-inset);
+  font-family: 'Lucida Console', Monaco, monospace;
+  font-size: 0.85rem;
+  color: #a0aa95;
   border-top: 1px solid var(--vgui-border-dark);
   border-left: 1px solid var(--vgui-border-dark);
   border-right: 1px solid var(--vgui-border-light);
