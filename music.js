@@ -1,17 +1,21 @@
 const music = document.getElementById('bg-music');
+const overlay = document.getElementById('entry-overlay');
 
 if (music) {
   music.volume = 0.3;
-
-  const startMusic = () => {
-    music.play().then(() => {
-      document.removeEventListener('click', startMusic);
-      document.removeEventListener('touchstart', startMusic);
-      document.removeEventListener('keydown', startMusic);
-    }).catch(() => {});
-  };
-
-  document.addEventListener('click', startMusic);
-  document.addEventListener('touchstart', startMusic);
-  document.addEventListener('keydown', startMusic);
 }
+
+const enterSite = () => {
+  if (music) {
+    music.play().catch(() => {});
+  }
+  if (overlay) {
+    overlay.classList.add('hidden');
+  }
+};
+
+if (overlay) {
+  overlay.addEventListener('click', enterSite, { once: true });
+}
+
+
