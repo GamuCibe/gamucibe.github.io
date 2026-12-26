@@ -1,123 +1,237 @@
-/* Wii U / Miiverse Inspired Theme (verse.css) */
+\/* Authentic Wii U System UI Theme (verse.css) */
 
 :root {
-  --wiiu-bg-outer: #e9eef2;
-  --wiiu-bg-card: #ffffff;
-  --wiiu-inset: #f3f6f8;
-  --wiiu-border: #d0d9e0;
-  --wiiu-text: #323a45;
-  --wiiu-text-muted: #788492;
-  --wiiu-blue: #009ac7;       /* Classic Wii U cyan-blue */
-  --wiiu-blue-hover: #00b8ed;
-  --wiiu-green: #58b947;      /* Miiverse accent green */
+  --wiiu-canvas: #f2f2f2;
+  --wiiu-surface-top: #ffffff;
+  --wiiu-surface-bottom: #f2f4f7;
+  --wiiu-border: #d4dbe0;
+  --wiiu-text: #333333;
+  --wiiu-text-muted: #6e7780;
+
+  /* App Identity Accents */
+  --wiiu-cyan: #009ac7;
+  --wiiu-cyan-glow: rgba(0, 174, 239, 0.55);
+  --wiiu-green: #58b947;
+  --wiiu-orange: #ff8c00;
+  --wiiu-magenta: #e6007e;
 }
 
 html {
-  background-color: var(--wiiu-bg-outer);
-  /* Subtle Wii U menu diagonal dot/grid feel */
-  background-image: radial-gradient(#cfd8e0 1px, transparent 1px);
-  background-size: 16px 16px;
+  min-height: 100%;
+  background-color: var(--wiiu-canvas);
+  /* Subtle Wii U system grid on #F2F2F2 */
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 body {
-  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Segoe UI", "Frutiger", "Helvetica Neue", Arial, sans-serif;
   font-size: 14px;
-  background-color: var(--wiiu-bg-card);
   color: var(--wiiu-text);
-  max-width: 760px;
-  margin: 48px auto;
+  max-width: 720px;
+  margin: 44px auto;
   padding: 28px 32px;
   line-height: 1.6;
-  /* Glossy Wii U rounded tile container */
-  border: 2px solid #ffffff;
-  border-radius: 20px;
+
+  /* Clean white card with subtle 3D bevel & inner highlight */
+  background: linear-gradient(180deg, #ffffff 0%, #f7f9fa 100%);
+  border: 1px solid var(--wiiu-border);
+  border-radius: 22px;
   box-shadow: 
-    0 6px 18px rgba(0, 70, 100, 0.1),
-    0 1px 3px rgba(0, 0, 0, 0.06),
-    inset 0 0 0 1px var(--wiiu-border);
+    0 6px 20px rgba(0, 0, 0, 0.07),
+    inset 0 1px 0 #ffffff;
 }
 
-h1 {
-  font-family: "Segoe UI", "Trebuchet MS", Arial, sans-serif;
-  font-weight: 700;
-  font-size: 1.85rem;
-  letter-spacing: -0.01em;
-  color: var(--wiiu-blue);
-  margin-top: 0;
-  padding-bottom: 12px;
-  border-bottom: 2px solid var(--wiiu-inset);
+/* Pill-shaped HOME Menu / System Bar switcher */
+nav.style-links {
   display: flex;
   align-items: center;
   gap: 10px;
-}
-
-/* Little Miiverse-style blue pill accent bar before the heading */
-h1::before {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 24px;
-  background: linear-gradient(180deg, var(--wiiu-blue-hover), var(--wiiu-blue));
-  border-radius: 999px;
-}
-
-/* Style switcher links at the top */
-nav.style-links {
-  margin-bottom: 20px;
-  font-size: 0.9rem;
-  color: var(--wiiu-text-muted);
+  margin-bottom: 24px;
+  font-size: 0; /* Hides the '|' text separator */
 }
 
 nav.style-links a {
-  display: inline-block;
-  padding: 4px 12px;
-  background-color: var(--wiiu-inset);
-  border: 1px solid var(--wiiu-border);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--wiiu-text);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 18px 7px 10px;
   border-radius: 999px;
-  font-weight: 600;
+  
+  /* Soft top-to-bottom white/light-gray gradient + inner highlight */
+  background: linear-gradient(180deg, var(--wiiu-surface-top) 0%, var(--wiiu-surface-bottom) 100%);
+  border: 1.5px solid var(--wiiu-border);
+  box-shadow: 
+    0 2px 5px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 #ffffff;
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, border-color 0.14s ease;
 }
 
-nav.style-links a:hover {
-  background-color: var(--wiiu-blue);
-  border-color: var(--wiiu-blue);
+/* Miniature GamePad B / A circular button badges */
+nav.style-links a:first-child::before,
+nav.style-links a:last-child::before {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 800;
   color: #ffffff;
+  background: linear-gradient(180deg, #7a838c 0%, #525961 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+nav.style-links a:first-child::before {
+  content: "B";
+}
+
+nav.style-links a:last-child::before {
+  content: "A";
+  background: linear-gradient(180deg, #6bd15a 0%, var(--wiiu-green) 100%);
+}
+
+/* Cyan cursor glow + slight scale-up bounce on hover/focus */
+nav.style-links a:hover,
+nav.style-links a:focus-visible {
+  outline: none;
+  border-color: var(--wiiu-cyan);
+  box-shadow: 
+    0 0 0 3px var(--wiiu-cyan-glow),
+    0 4px 10px rgba(0, 154, 199, 0.18),
+    inset 0 1px 0 #ffffff;
+  transform: scale(1.04);
+}
+
+nav.style-links a:active {
+  transform: scale(0.98);
+}
+
+/* Section Header with Lime Green Miiverse Identity Accent */
+h1 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--wiiu-text);
+  margin: 0 0 14px 0;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #ebeff2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+h1::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 26px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #74db63 0%, var(--wiiu-green) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* Squircle App Tiles for Main Links */
+p a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  margin: 12px 0;
+  color: var(--wiiu-text);
+  font-weight: 700;
   text-decoration: none;
+  border-radius: 16px; /* Squircle tile radius */
+  
+  /* Soft white/light-gray gradient + 1.5px border + top highlight */
+  background: linear-gradient(180deg, var(--wiiu-surface-top) 0%, var(--wiiu-surface-bottom) 100%);
+  border: 1.5px solid var(--wiiu-border);
+  box-shadow: 
+    0 3px 8px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 #ffffff;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
-a {
-  color: var(--wiiu-blue);
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.15s ease;
+/* Color-coded thick rounded glyph accents per link */
+p:nth-of-type(2) a {
+  border-left: 6px solid var(--wiiu-cyan); /* Internet Browser / External */
 }
 
-a:hover {
-  color: var(--wiiu-blue-hover);
-  text-decoration: underline;
+p:nth-of-type(3) a {
+  border-left: 6px solid var(--wiiu-orange); /* Archive / eShop-style tile */
 }
 
+/* Embedded circular 'A' button prompt on the right side of tiles */
+p a::after {
+  content: "A";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(180deg, #32b8e0 0%, var(--wiiu-cyan) 100%);
+  box-shadow: 
+    0 1px 2px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  flex-shrink: 0;
+}
+
+/* Bright Cyan Cursor Glow + Scale-up Bounce */
+p a:hover,
+p a:focus-visible {
+  outline: none;
+  border-color: var(--wiiu-cyan);
+  box-shadow: 
+    0 0 0 3px var(--wiiu-cyan-glow),
+    0 6px 14px rgba(0, 154, 199, 0.16),
+    inset 0 1px 0 #ffffff;
+  transform: scale(1.02);
+}
+
+p a:active {
+  transform: scale(0.99);
+}
+
+/* Stamp / Badge Card */
 img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-  margin: 24px 0;
-  background-color: var(--wiiu-inset);
+  display: inline-block;
+  margin-top: 20px;
   padding: 6px;
-  /* Rounded Miiverse screenshot/stamp frame */
-  border: 1px solid var(--wiiu-border);
+  background: linear-gradient(180deg, #ffffff 0%, #f2f4f7 100%);
+  border: 1.5px solid var(--wiiu-border);
   border-radius: 12px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  box-shadow: 
+    0 2px 6px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 #ffffff;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
+a:hover img {
+  border-color: var(--wiiu-cyan);
+  box-shadow: 0 0 0 3px var(--wiiu-cyan-glow);
+  transform: scale(1.05);
+}
+
+/* Recessed System Footer */
 footer {
-  margin-top: 48px;
+  margin-top: 32px;
   padding: 12px 16px;
-  background-color: var(--wiiu-inset);
-  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f2f4f7;
   font-size: 0.85rem;
   color: var(--wiiu-text-muted);
-  border: 1px solid var(--wiiu-border);
-  border-radius: 12px;
+  border: 1px solid #dce2e6;
+  border-radius: 14px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 footer p {
